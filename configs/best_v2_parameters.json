@@ -1,0 +1,29 @@
+{
+  "development_scenes": [
+    "scene0000_00",
+    "scene0001_00",
+    "scene0002_00"
+  ],
+  "default_parameters": {
+    "normal_k": 16,
+    "histogram_bin": 0.02,
+    "floor_offset": 0.09,
+    "floor_normal_min": 0.65,
+    "ceiling_offset": 0.2,
+    "ceiling_normal_min": 0.55,
+    "wall_normal_max": 0.4,
+    "wall_boundary_distance": 0.12,
+    "wall_vertical_span": 0.9
+  },
+  "best_parameters": {
+    "normal_k": 16,
+    "histogram_bin": 0.02,
+    "floor_offset": 0.12,
+    "floor_normal_min": 0.75,
+    "ceiling_offset": 0.12,
+    "ceiling_normal_min": 0.65,
+    "wall_normal_max": 0.35,
+    "wall_boundary_distance": 0.25,
+    "wall_vertical_span": 1.0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "holdout_preflight": {
+    "python_version": "3.12.3",
+    "platform": "Linux-5.15.0-136-generic-x86_64-with-glibc2.35",
+    "torch_version": "2.3.0+cu121",
+    "torch_cuda_build": "12.1",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "vram_gib": 23.56951904296875,
+        "compute_capability": "8.6"
+      }
+    ]
+  },
+  "internal_preflight": {
+    "python": "3.12.3",
+    "packages": {
+      "matplotlib": "3.9.2",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1"
+    }
+  },
+  "scope": "Separate historical observations, not an exact environment lock for every extension."
+}

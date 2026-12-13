@@ -1,0 +1,74 @@
+{
+  "dataset": "ScanNet++",
+  "split": "nvs_sem_val",
+  "scene_ids": [
+    "7bc286c1b6",
+    "31a2c91c43",
+    "5ee7c22ba0",
+    "45b0dac5e3",
+    "a980334473",
+    "f3685d06a9",
+    "f2dc06b1d2",
+    "e398684d27",
+    "a24f64f7fb",
+    "40aec5fffa",
+    "99fa5c25e1",
+    "3f15a9266d",
+    "cc5237fd77",
+    "5eb31827b7",
+    "5748ce6f01",
+    "0d2ee665be",
+    "c50d2d1d42",
+    "25f3b7a318",
+    "3e8bba0176",
+    "d755b3d9d8",
+    "b0a08200c9",
+    "5942004064",
+    "9071e139d9",
+    "a8bf42d646",
+    "bde1e479ad",
+    "27dd4da69e",
+    "5f99900f09",
+    "3db0a1c8f3",
+    "c4c04e6d6c",
+    "578511c8a9"
+  ],
+  "mesh": "scans/mesh_aligned_0.05.ply",
+  "ground_truth": "scans/mesh_aligned_0.05_semantic.ply",
+  "ground_truth_mapping": {
+    "floor": [
+      1
+    ],
+    "wall": [
+      0
+    ],
+    "ceiling": [
+      2
+    ],
+    "object": "all other nonnegative IDs",
+    "ignore": [
+      -100
+    ]
+  },
+  "parameters": {
+    "normal_k": 16,
+    "histogram_bin": 0.02,
+    "floor_offset": 0.12,
+    "floor_normal_min": 0.75,
+    "ceiling_offset": 0.12,
+    "ceiling_normal_min": 0.65,
+    "wall_normal_max": 0.35,
+    "wall_boundary_distance": 0.25,
+    "wall_vertical_span": 1.0
+  },
+  "parameter_sha256": "35838491b54aa533ff8577f56359aa59c7f9a649710f357d5308fc00d4ca32c5",
+  "region_config": {
+    "id": "MESH_rgb_45",
+    "tile_m": 0.45,
+    "normal_cos": 0.75,
+    "plane_offset_m": 0.05,
+    "rgb_distance_max": 0.25
+  },
+  "alignment": "mesh_aligned_0.05.ply; no additional transform",
+  "tuning_on_scannetpp": false
+}

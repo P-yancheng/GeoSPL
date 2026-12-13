@@ -1,0 +1,22 @@
+{
+  "lock_version": 1,
+  "selection_source": "scannetv2_development15.txt only",
+  "frozen_geospl_config": "configs/best_v2_parameters.json",
+  "candidates": [
+    {"id":"RG_hist_coarse","algorithm":"voxel_region_growing","voxel_m":0.32,"normal_cos":0.95},
+    {"id":"RG_fine_08","algorithm":"voxel_region_growing","voxel_m":0.08,"normal_cos":0.95},
+    {"id":"RG_fine_06","algorithm":"voxel_region_growing","voxel_m":0.06,"normal_cos":0.95},
+    {"id":"MESH_plane_45","algorithm":"mesh_planar_tiles","tile_m":0.45,"normal_cos":0.75,"plane_offset_m":0.05,"rgb_distance_max":null},
+    {"id":"MESH_plane_60","algorithm":"mesh_planar_tiles","tile_m":0.60,"normal_cos":0.75,"plane_offset_m":0.05,"rgb_distance_max":null},
+    {"id":"MESH_consistency_connected_45","algorithm":"mesh_planar_tiles","tile_m":0.45,"normal_cos":0.75,"plane_offset_m":0.05,"region_plane_max_m":0.05,"rgb_distance_max":null},
+    {"id":"MESH_rgb_45","algorithm":"mesh_planar_tiles","tile_m":0.45,"normal_cos":0.75,"plane_offset_m":0.05,"rgb_distance_max":0.25}
+  ],
+  "selection_rule": {
+    "primary":"highest dev15 aggregate mIoU",
+    "structural_noninferiority":"Floor, Wall, Ceiling aggregate IoU each no more than 5 percentage points below RG_hist_coarse",
+    "cost":"median total inference time no more than 2x RG_hist_coarse",
+    "fallback":"if none satisfy all constraints, report failure and select highest dev15 mIoU as diagnostic only"
+  },
+  "holdout_rule":"Evaluate only the locked dev-selected candidate once on holdout30; describe as diagnostic re-evaluation of previously viewed scenes, not independent confirmation.",
+  "no_gt_or_official_segments_during_generation":true
+}

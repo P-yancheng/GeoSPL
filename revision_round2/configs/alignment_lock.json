@@ -1,0 +1,14 @@
+{
+  "algorithm":"multi_axis_normal_support_v1",
+  "voxel_m":0.10,
+  "normal_k":16,
+  "surface_normal_cos":0.80,
+  "extreme_support_band_m":0.15,
+  "minimum_side_support":25,
+  "minimum_candidate_score_ratio":1.10,
+  "minimum_sign_support_ratio":1.10,
+  "rotation_seeds":[2026,2027,2028],
+  "rotation_distribution":"scipy Rotation.random uniform SO(3), deterministic per scene and seed",
+  "selection":"diagnostic fixed estimator on dev15; no holdout tuning",
+  "rejected_prediction":"no pseudo-label prediction; record abstention"
+}

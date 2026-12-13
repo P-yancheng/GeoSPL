@@ -1,0 +1,2 @@
+# Frozen protocol checks use the original file bytes, including line endings.
+* -text

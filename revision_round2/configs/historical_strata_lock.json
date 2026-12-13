@@ -1,0 +1,9 @@
+{
+  "source":"experiments/route_a_evidence_v1/per_scene_metrics.csv, 122 internal-validation scenes",
+  "contrasts":["GeoSPL_full - GeoSPL_no_modal_anchors","GeoSPL_full - GeoSPL_no_vertical_span"],
+  "room_type":"sceneType metadata value, no post-hoc regrouping",
+  "class_share_bins":{"low":"<0.20","medium":"0.20 to <0.50","high":">=0.50"},
+  "small_group_rule":"n<10: descriptive mean/wins/losses only; no inferential claim",
+  "bootstrap_seed":20261203,
+  "bootstrap_replicates":10000
+}

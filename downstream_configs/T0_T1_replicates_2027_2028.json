@@ -1,0 +1,40 @@
+{
+  "cache_root": "data/scannet_train/cache_trainval1201",
+  "train_list": "data/scannet/splits/scannetv2_train_pilot200.txt",
+  "val_list": "data/scannet/splits/scannetv2_train_internal_val122.txt",
+  "eval_cache_root": null,
+  "eval_list": null,
+  "output_root": "experiments/downstream_pilot",
+  "modes": [
+    "T0",
+    "T1"
+  ],
+  "seeds": [
+    2027,
+    2028
+  ],
+  "epochs": 100,
+  "batch_size": 4,
+  "num_points": 8192,
+  "train_blocks_per_scene": 8,
+  "val_blocks_per_scene": 4,
+  "block_size": 1.5,
+  "keep_ratio": 0.8,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "num_workers": 4,
+  "device": "cuda",
+  "cpu_threads": 4,
+  "smoke_model": false,
+  "allow_cpu": false,
+  "skip_preflight": false,
+  "skip_evaluation": true,
+  "force_evaluation": false,
+  "save_predictions": false,
+  "eval_stride": 0.75,
+  "eval_batch_size": null,
+  "dry_run": false,
+  "resolved_device": "cuda",
+  "validation_target_mode": "T4",
+  "project_root": "."
+}

@@ -1,0 +1,14 @@
+{
+  "lock_version": 1,
+  "selection_set": "dev15",
+  "holdout_status": "diagnostic only; previously viewed",
+  "supersegments": "official ScanNet segments, held fixed across compared aggregation methods",
+  "frozen_parameters": "best_v2_parameters.json",
+  "methods": ["B_Mean_full", "B_Robust_full", "B_Point_no_span", "B_Vote_no_span", "B_Mean_no_span", "B_Robust_no_span"],
+  "coordinate_gaussian_sigma_m": [0.005,0.01,0.02],
+  "point_feature_contamination_fraction": [0.01,0.05,0.10],
+  "contamination_operation": "For a fixed random subset, displace point height by +0.5 m, replace |normal_z| with 1-|normal_z|, and add 0.5 m to boundary distance before aggregation; same corrupted arrays for all methods; GT unchanged.",
+  "seeds": [2026,2027,2028],
+  "noise_assumption": "Artificial stress test; not a model of ScanNet natural noise",
+  "aggregate_rule": "Report every level and seed, all scenes, class IoU and paired bootstrap CI; no winning subset selection"
+}

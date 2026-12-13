@@ -1,0 +1,160 @@
+{
+  "protocol_id": "GeoSPL-route-A-evidence-v1",
+  "protocol_status": "frozen-before-route-A-execution",
+  "purpose": "Applied-SCI evidence for direct pseudo-label quality, mechanism ablation, traditional geometric context, and CPU cost.",
+  "task": {
+    "dataset": "ScanNet v2",
+    "mapping": "NYU40 to floor, wall, ceiling, and object",
+    "classes": [
+      "floor",
+      "wall",
+      "ceiling",
+      "object"
+    ],
+    "interpretation": "task-oriented four-class remapping; not the official ScanNet-20 benchmark"
+  },
+  "inputs": {
+    "scans_root": "data/scannet_train/scans",
+    "evidence_scene_list": "data/scannet/splits/scannetv2_train_internal_val122.txt",
+    "evidence_scene_count": 122,
+    "evidence_scene_list_sha256": "042ae7026faf76d48abd657aa22eac77919e016997d2c06ffb2c18fc9c46a07e",
+    "development_scene_list": "data/scannet/splits/scannetv2_dev3.txt",
+    "training_scene_list": "data/scannet/splits/scannetv2_train_pilot200.txt",
+    "previous_terminal_holdout_list": "data/scannet/splits/scannetv2_final_holdout30.txt",
+    "frozen_parameter_file": "configs/best_v2_parameters.json",
+    "frozen_parameter_sha256": "35838491b54aa533ff8577f56359aa59c7f9a649710f357d5308fc00d4ca32c5",
+    "frozen_geospl_source": "utils/pseudo_label_v2.py",
+    "frozen_geospl_source_sha256": "c42efc9f873a372f4b88d499985874b8e5f572d74841811023d24f2504ad6eeb",
+    "frg_source": "utils/pseudo_label_baseline.py",
+    "frg_source_sha256": "4e0b16dd8d497a35799e024da9dc0c0a4f5c433207ebf7f483010a1c06d6f687"
+  },
+  "methods": [
+    {
+      "id": "FRG",
+      "display_name": "FRG (internal reference)",
+      "role": "controlled internal reference, not an external published method"
+    },
+    {
+      "id": "RANSAC_Context",
+      "display_name": "RANSAC-context geometry baseline",
+      "role": "self-contained adaptation of the literature-established plane-fitting strategy; not an exact reproduction of one paper"
+    },
+    {
+      "id": "GeoSPL_full",
+      "display_name": "GeoSPL",
+      "role": "frozen proposed method"
+    },
+    {
+      "id": "GeoSPL_no_modal_anchors",
+      "display_name": "GeoSPL without modal anchors",
+      "role": "ablation"
+    },
+    {
+      "id": "GeoSPL_no_normal_cue",
+      "display_name": "GeoSPL without normal cue",
+      "role": "ablation"
+    },
+    {
+      "id": "GeoSPL_no_boundary_cue",
+      "display_name": "GeoSPL without hull-boundary cue",
+      "role": "ablation"
+    },
+    {
+      "id": "GeoSPL_no_vertical_span",
+      "display_name": "GeoSPL without vertical-span cue",
+      "role": "ablation"
+    },
+    {
+      "id": "GeoSPL_pointwise_no_span",
+      "display_name": "Pointwise cues without supersegments or span",
+      "role": "ablation; compare with GeoSPL_no_vertical_span to isolate supersegment aggregation"
+    }
+  ],
+  "ablation_contrasts": [
+    {
+      "id": "modal_anchor_contribution",
+      "left": "GeoSPL_full",
+      "right": "GeoSPL_no_modal_anchors"
+    },
+    {
+      "id": "normal_cue_contribution",
+      "left": "GeoSPL_full",
+      "right": "GeoSPL_no_normal_cue"
+    },
+    {
+      "id": "hull_boundary_contribution",
+      "left": "GeoSPL_full",
+      "right": "GeoSPL_no_boundary_cue"
+    },
+    {
+      "id": "vertical_span_contribution",
+      "left": "GeoSPL_full",
+      "right": "GeoSPL_no_vertical_span"
+    },
+    {
+      "id": "supersegment_aggregation_contribution",
+      "left": "GeoSPL_no_vertical_span",
+      "right": "GeoSPL_pointwise_no_span"
+    }
+  ],
+  "ransac_context_parameters": {
+    "fit_voxel_m": 0.08,
+    "distance_threshold_m": 0.05,
+    "label_distance_m": 0.07,
+    "horizontal_orientation_tolerance_deg": 20.0,
+    "vertical_orientation_tolerance_deg": 20.0,
+    "floor_candidate_quantile": 0.35,
+    "ceiling_candidate_quantile": 0.65,
+    "horizontal_iterations": 512,
+    "wall_iterations": 1024,
+    "max_walls": 8,
+    "minimum_plane_points": 120,
+    "minimum_plane_fraction": 0.008,
+    "minimum_wall_vertical_span_m": 0.8,
+    "maximum_fit_points": 8000,
+    "random_seed": 20260809
+  },
+  "evaluation": {
+    "primary_metrics": [
+      "mIoU",
+      "overall_accuracy",
+      "mean_class_accuracy",
+      "per-class IoU"
+    ],
+    "analysis_unit": "scene",
+    "paired_bootstrap_iterations": 10000,
+    "paired_bootstrap_seed": 20260809,
+    "confidence_level": 0.95,
+    "paired_sign_test": true,
+    "holm_adjustment": true,
+    "cost_scene_count": 12,
+    "cost_scene_selection": "first 12 scene IDs after ascending SHA256(scene_id), independent of labels",
+    "cost_methods": [
+      "FRG",
+      "RANSAC_Context",
+      "GeoSPL_full"
+    ],
+    "pseudo_label_generator_trainable_parameter_count": 0,
+    "cost_scope": "pseudo-label generation only; downstream PointNet++ training is accounted for separately"
+  },
+  "output": {
+    "smoke_root": "experiments/route_a_smoke_v1",
+    "full_root": "experiments/route_a_evidence_v1",
+    "result_archive_name": "GeoSPL_RouteA_results_v1.tar.gz"
+  },
+  "supervision_accounting": {
+    "parameter_selection": "Ground-truth labels from three development scenes were used to freeze GeoSPL thresholds.",
+    "target_scene_generation": "GeoSPL receives geometry, geometry-derived ScanNet supersegments, and axis-alignment metadata; it does not receive target-scene semantic labels.",
+    "downstream_training": "PointNet++ training targets are pseudo-labels for the reported FRG- and GeoSPL-supervised runs.",
+    "downstream_checkpoint_selection": "Ground-truth labels on the 122-scene internal validation split were used to select the best checkpoint by validation mIoU.",
+    "final_evaluation": "Ground truth on the previously frozen 30-scene holdout was used only for evaluation of the already frozen FRG/GeoSPL and downstream checkpoints."
+  },
+  "guardrails": [
+    "This route-A run may read final_holdout30 scene IDs only to verify disjointness; it must not read, modify, or evaluate that split's point clouds, caches, labels, predictions, or metrics.",
+    "No threshold may be changed after inspecting route-A results.",
+    "FRG must be reported as an internal controlled reference.",
+    "RANSAC_Context must be reported as our reproducible adaptation of a traditional strategy, not as an exact reproduction.",
+    "Do not claim official ScanNet-20 state of the art.",
+    "Do not claim zero total cost or a fully annotation-free research workflow."
+  ]
+}

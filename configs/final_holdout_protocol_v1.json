@@ -1,0 +1,91 @@
+{
+  "protocol_id": "GeoSPL-reproduction-v1",
+  "purpose": "Fix splits, geometry and evaluation settings. Use locally trained checkpoints for each replication.",
+  "interpretation": {
+    "B0": "legacy pseudo-label baseline",
+    "B2": "frozen proposed pseudo-label generator",
+    "T0": "PointNet++ trained with B0 labels",
+    "T1": "PointNet++ trained with B2 labels",
+    "T4": "ground-truth validation and evaluation target"
+  },
+  "splits": {
+    "train": {
+      "path": "data/scannet/splits/scannetv2_train_pilot200.txt",
+      "scene_count": 200,
+      "sha256": "5251e6b5652d88d80fb19f0137c08b8854037c38feb244c874f9a6219051f580"
+    },
+    "validation": {
+      "path": "data/scannet/splits/scannetv2_train_internal_val122.txt",
+      "scene_count": 122,
+      "sha256": "042ae7026faf76d48abd657aa22eac77919e016997d2c06ffb2c18fc9c46a07e"
+    },
+    "holdout": {
+      "path": "data/scannet/splits/scannetv2_final_holdout30.txt",
+      "cache_root": "data/scannet/cache_holdout30",
+      "scene_count": 30,
+      "sha256": "79274434fc2210b0176b5390a54df2a1d6510a7b13733b77009513e675889602"
+    }
+  },
+  "development_gate": {
+    "path": "runs/paired/T0_T1_multiseed_gate.json",
+    "required_decision": "PROCEED_TO_FROZEN_HOLDOUT"
+  },
+  "frozen_b2_parameters": {
+    "path": "configs/best_v2_parameters.json",
+    "sha256": "35838491b54aa533ff8577f56359aa59c7f9a649710f357d5308fc00d4ca32c5"
+  },
+  "downstream_evaluator": {
+    "path": "tools/evaluate_downstream.py",
+    "sha256": "e44f95c29fe258f27efa4024226838c0e09f998463c9a1a69cf30800902cec8e"
+  },
+  "checkpoints": [
+    {
+      "mode": "T0",
+      "seed": 2026,
+      "path": "runs/paired/T0_seed2026/best_model.pth"
+    },
+    {
+      "mode": "T0",
+      "seed": 2027,
+      "path": "runs/paired/T0_seed2027/best_model.pth"
+    },
+    {
+      "mode": "T0",
+      "seed": 2028,
+      "path": "runs/paired/T0_seed2028/best_model.pth"
+    },
+    {
+      "mode": "T1",
+      "seed": 2026,
+      "path": "runs/paired/T1_seed2026/best_model.pth"
+    },
+    {
+      "mode": "T1",
+      "seed": 2027,
+      "path": "runs/paired/T1_seed2027/best_model.pth"
+    },
+    {
+      "mode": "T1",
+      "seed": 2028,
+      "path": "runs/paired/T1_seed2028/best_model.pth"
+    }
+  ],
+  "evaluation": {
+    "output_root": "runs",
+    "device": "cuda",
+    "num_points": 8192,
+    "block_size": 1.5,
+    "stride": 0.75,
+    "batch_size": 4,
+    "cpu_threads": 4,
+    "evaluation_seed": 91024,
+    "save_pointwise_predictions": false,
+    "bootstrap_iterations": 10000,
+    "bootstrap_seed": 91024
+  },
+  "rules": [
+    "No model training or hyperparameter tuning is permitted after the holdout is opened.",
+    "All six frozen checkpoints use the same full-scene evaluator settings and evaluation seed.",
+    "A failed or mixed holdout result must be reported as observed; it must not trigger method tuning on the holdout."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "cache_root": "data/scannet_train/cache_trainval1201",
+  "train_list": "data/scannet/splits/scannetv2_train_pilot200.txt",
+  "val_list": "data/scannet/splits/scannetv2_train_internal_val122.txt",
+  "mode": "T0",
+  "val_mode": "T4",
+  "output_dir": "experiments/downstream_pilot/T0_seed2028",
+  "epochs": 100,
+  "batch_size": 4,
+  "num_points": 8192,
+  "train_blocks_per_scene": 8,
+  "val_blocks_per_scene": 4,
+  "block_size": 1.5,
+  "keep_ratio": 0.8,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "num_workers": 4,
+  "seed": 2028,
+  "device": "cuda",
+  "smoke_model": false,
+  "cpu_threads": 4,
+  "resume": null,
+  "resolved_device": "cuda",
+  "parameter_count": 1559812,
+  "class_weights": [
+    0.9642770886421204,
+    0.8685760498046875,
+    1.4671248197555542,
+    0.7000219821929932
+  ]
+}

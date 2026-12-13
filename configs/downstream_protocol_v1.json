@@ -1,0 +1,65 @@
+{
+  "protocol_version": "V718-downstream-v1.0",
+  "task": "Indoor point-cloud segmentation under the experimental label mapping",
+  "classes": [
+    "floor",
+    "wall",
+    "ceiling",
+    "indoor object"
+  ],
+  "backbone": "PointNet++ SSG (pure PyTorch)",
+  "input_features": "axis-aligned XYZ + RGB",
+  "checkpoint_selection": {
+    "target": "T4 ground truth",
+    "metric": "validation mIoU",
+    "same_for_every_supervision_mode": true
+  },
+  "full_scene_evaluation": {
+    "target": "Mapped ground truth",
+    "block_size_m": 1.5,
+    "stride_m": 0.75,
+    "point_voting": true
+  },
+  "reference_training": {
+    "num_points": 8192,
+    "block_size_m": 1.5,
+    "batch_size": 4,
+    "epochs": 100,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR",
+    "train_blocks_per_scene": 8,
+    "validation_blocks_per_scene": 4,
+    "keep_ratio_T2_T3": 0.8,
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "modes": {
+    "T0": "B0 hard pseudo-labels",
+    "T1": "B2 hard pseudo-labels",
+    "T2": "B2 labels with class-balanced top-80% B4 filtering",
+    "T3": "T2 plus continuous B4 reliability weighting",
+    "T4": "Mapped ground-truth reference"
+  },
+  "scope": "Release summary, not a historical run record. The actual run configurations are in downstream_configs/.",
+  "experiments": {
+    "primary": {
+      "training_list": "scannetv2_train_pilot200.txt",
+      "validation_list": "scannetv2_train_internal_val122.txt",
+      "evaluation_list": "scannetv2_final_holdout30.txt",
+      "modes": [
+        "T0",
+        "T1"
+      ],
+      "evaluation_base_seed": 91024
+    },
+    "extension": {
+      "mode": "T4",
+      "evaluation_base_seed": "training seed in the supplied matrix runner; verify original logs separately"
+    }
+  }
+}

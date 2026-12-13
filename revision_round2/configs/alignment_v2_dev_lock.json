@@ -1,0 +1,16 @@
+{
+  "status":"DEV_ONLY_CANDIDATE",
+  "source":"raw XYZ local PCA normals, no GT or official axis during estimation",
+  "voxel_m":0.10,
+  "normal_k":16,
+  "normal_cluster_cos":0.94,
+  "orthogonality_abs_cos_max":0.50,
+  "candidate_count":400,
+  "vertical_extent_target_m":2.7,
+  "vertical_extent_sigma_log":0.55,
+  "minimum_cluster_support":100,
+  "minimum_axis_score_ratio":1.10,
+  "minimum_sign_support_ratio":1.10,
+  "rotation_seeds":[2026,2027,2028],
+  "freeze_rule":"If dev15 median signed up-error exceeds 20 degrees or acceptance below 80%, do not claim arbitrary-orientation success; do not select from holdout."
+}

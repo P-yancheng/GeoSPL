@@ -1,0 +1,12 @@
+{
+  "scenes":{"small":["scene0432_00","scene0423_00","scene0458_00"],"medium":["scene0599_00","scene0595_00","scene0598_00"],"large":["scene0169_00","scene0678_00","scene0307_00"]},
+  "methods":["FRG","RANSAC_Context","GeoSPL_official","GeoSPL_autonomous_round2","Published_plane_adaptation"],
+  "threads":4,
+  "thread_control":"Restrict each child process to four logical CPUs via Windows affinity; set BLAS/OpenMP environment variables to 4. Native libraries may still create more than four software threads; record observed count.",
+  "repetitions":3,
+  "warmup_per_fresh_process":1,
+  "process":"one fresh process per scene/method/repetition; sequential",
+  "timing_scope":"raw mesh vertex loading excluded; official axis and official segments loading included where applicable; autonomous alignment and mesh segmentation included; one full warmup run before one timed run",
+  "memory_scope":"Windows peak working set of fresh process including imports, input loading, warmup and timed run",
+  "random_seed":20260809
+}

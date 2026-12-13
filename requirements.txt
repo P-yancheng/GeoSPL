@@ -1,0 +1,4 @@
+# Versions recorded by the internal CPU preflight. See README for PyTorch.
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2
